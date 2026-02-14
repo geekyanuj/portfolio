@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anuj Kumar | Full Stack Developer</title>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>Anuj Kumar</h1>
+    <nav>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <img src="assets/1.jpg" alt="Developer Banner">
+    <div class="hero-text">
+      <h2>Hi, I'm Anuj 👋</h2>
+      <p>Full Stack Developer | IoT Developer | RF Engineer</p>
+      <a href="#projects" class="primary-btn">View My Work</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <h2>About Me</h2>
+      <p>
+        I'm a Full Stack Developer passionate about building scalable web applications
+        and integrating IoT solutions with real-world systems.
+        I combine software engineering with hardware knowledge to build impactful tech.
+      </p>
+
+      <div class="skills-grid">
+        <div>
+          <h4>Frontend</h4>
+          <p>React, Next.js, Tailwind CSS</p>
+        </div>
+        <div>
+          <h4>Backend</h4>
+          <p>Node.js, Express, SpringBoot, Laravel</p>
+        </div>
+        <div>
+          <h4>Database</h4>
+          <p>MongoDB, PostgreSQL</p>
+        </div>
+        <div>
+          <h4>Tools</h4>
+          <p>Git, Docker, AWS, CPanel</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="portfolio" id="projects">
+    <h2 class="section-title">Featured Projects</h2>
+
+    <div class="carousel-frame">
+      <div class="scroll-container">
+
+        <div class="image-item">
+          <img src="assets/2.jpg" alt="ERP System">
+          <div class="overlay">
+            <h3>Inventory ERP System</h3>
+            <p>Laravel + MySQL</p>
+            <a href="https://erp.tetechsolution.com/" target="_blank" class="view-project-btn">View Project</a>
+          </div>
+        </div>
+
+        <div class="image-item">
+          <img src="assets/3.jpg" alt="Company Website">
+          <div class="overlay">
+            <h3>tetechsolution.com</h3>
+            <p>Wordpress + CPT</p>
+            <a href="https://tetechsolution.com" target="_blank" class="view-project-btn">View Project</a>
+          </div>
+        </div>
+
+        <div class="image-item">
+          <img src="assets/4.jpg" alt="Company Website">
+          <div class="overlay">
+            <h3>inertiaautomationandtech.com</h3>
+            <p>Wordpress + Showcase</p>
+            <a href="https:/inertiaautomationandtech.com" target="_blank" class="view-project-btn">View
+              Project</a>
+          </div>
+        </div>
+
+        <div class="image-item">
+          <img src="assets/5.jpg" alt="IoT Dashboard">
+          <div class="overlay">
+            <h3>IoT Monitoring System</h3>
+            <p>React + MQTT + Node.js</p>
+            <a href="" target="_blank" class="view-project-btn">View
+              Project</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2>Let's Build Something Great</h2>
+      <p>
+        Open to freelance projects and full-time roles.
+        Let’s collaborate and create impactful digital experiences.
+      </p>
+
+      <div class="contact-info">
+        <p><strong>Email:</strong> anujv8692@gmail.com</p>
+        <p><strong>Location:</strong> Dhanbad, Jharkhand</p>
+
+        <!-- WhatsApp Button with Icon -->
+        <a href="https://wa.me/919065226268" target="_blank" class="whatsapp-btn">
+          <i class="fab fa-whatsapp"></i> Message Me on WhatsApp
+        </a>
+        <!-- LinkedIn Button with Icon -->
+        <a href="https://linkedin.com/in/geekyanuj" target="_blank" class="linkedin-btn">
+          <i class="fab fa-linkedin"></i> Follow Me on LinkedIn
+        </a>
+      </div>
+
+
+      <a href="#" class="primary-btn">Download Resume</a>
+    </div>
+  </section>
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/919065226268" target="_blank" class="whatsapp-float" id="whatsappFloat">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <footer>
+    <p>© 2026 Anuj Kumar | All Rights Reserved</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const whatsappFloat = document.getElementById("whatsappFloat");
+    const contactSection = document.querySelector(".contact-info");
+
+    function toggleWhatsappFloat() {
+      const rect = contactSection.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+
+      if (rect.top < windowHeight && rect.bottom > 0) {
+        // Contact section is in view
+        whatsappFloat.style.opacity = 0;
+        whatsappFloat.style.pointerEvents = "none";
+      } else {
+        // Contact section is out of view
+        whatsappFloat.style.opacity = 1;
+        whatsappFloat.style.pointerEvents = "auto";
+      }
+    }
+
+    // Initial check
+    toggleWhatsappFloat();
+
+    // Check on scroll and resize
+    window.addEventListener("scroll", toggleWhatsappFloat);
+    window.addEventListener("resize", toggleWhatsappFloat);
+
+  </script>
+</body>
+
+</html>
